@@ -1,7 +1,7 @@
 ### 一款dao层的代码生成器，用于生成实体类，mybatis Mapper映射文件。
 ### 特点
 * 零侵入，和开发项目没有任何的依赖关系，启动项目输入命令即可生成
-* 零更改，生成代码可直接运行,不需要再进行更改（对大部分简单的操作）
+* 零更改，生成代码可直接运行,不需要再进行更改（对绝大部分数据库操作）
 * 灵活方便，根据用户输入的命令生成代码，Mapper可以多次添加方法，自动添加注释，自动导包，自动import，实体类和Mapper自动映射
  ### 
 **环境** Java8，依赖 mysql-connector-java
@@ -19,13 +19,17 @@
     example: gen mapper student in selectNameById name id,selectScoreById score id to S:/sts-workspace/GenerateCode/src/main/java/com/ysh/gc/core
 * show methods 展示mapper支持的方法
 ### Mapper里支持的方法
-* insert example:insert
-* insertReturnKey example:inserReturnKey
-* insertBatch example:insertBatch
-* select example:select
-* selectBy?.. example:selectByName
-* select?..By?.. example:selectNameById name id
-* selectCountBy?.. example:selectCountByName name
-* update example:update
-* update?..By?.. example:updateNameById name id
-* deleteBy?.. exampl:deleteById id
+* insert 插入一条记录 example:insert
+* insertReturnKey 插入一条记录并返回key example:inserReturnKey
+* insertBatch 批量插入 example:insertBatch
+* select 参数化搜索 example:select
+* selectBy?.. 根据条件查询并返回实体 example:selectByName
+* select?..By?.. 根据条件查询并返回对应字段 example:selectNameById name id
+* selectCountBy?.. 根据条件返回记录条数 example:selectCountByName name
+* update 参数化更改 example:update
+* update?..By?.. 根据条件更改对应字段 example:updateNameById name id
+* deleteBy?.. 根据条件删除记录 exampl:deleteById id
+### 方法名称与数据库字段映射
+* 方法名称严格按照驼峰命名解析,方法名后面应紧跟对应表里的字段（不区分大小写） 
+* selectByNameId name id （Name对应name Id对应id）方法将会被解析成 `Entity selectByNameId（name,id）`
+* selectNameByIdlist name id(参数以list结尾表示该参数是集合) 方法将会被解析成 `List<String> selectNameByIdlist(List<Integer> idlist)`
