@@ -8,6 +8,12 @@
 ### 
 **操作步骤** 连接数据库  -->  生成entity  -->  生成Mapper
 ### 
+**简单操作**
+* link database address user password 连接数据库 example: link database 127.0.0.1:3306/tset yushaohua 123456
+* gen entity table 根据表生成实体类（包含所有表的字段，路径为桌面）
+* gen mapper table 根据表生成Mapper（会默认生成resultMap，baseColumn，一个insert方法，一个根据id查找记录的方法，路径为桌面）
+* 更多操作，请看下面
+### 
 ### 命令
 * link database address user password [save alias]  连接数据库[按此别名保存此连接]  
      example: link database 127.0.0.1:3306/tset yushaohua 123456 save as test
